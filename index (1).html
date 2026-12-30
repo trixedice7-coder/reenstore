@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reen Store</title>
+<style>
+  :root { --latar:#eef1ff; --teks:#171a3a; --utama:#3730d9; --kartu:#fff; --redup:#5b5f7e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,sans-serif; background:var(--latar); color:var(--teks); }
+  header { background:var(--utama); color:#fff; padding:36px 20px; }
+  header h1, header p, main { max-width:480px; margin:0 auto; }
+  header h1 { font-size:2.4rem; letter-spacing:-.03em; }
+  header p { margin-top:8px; }
+  main { padding:8px 16px 40px; }
+  article { background:var(--kartu); border-radius:14px; padding:16px; margin-top:14px; }
+  h2 { font-size:1.1rem; margin:0 0 4px; }
+  .harga { font-size:1.5rem; font-weight:800; margin:6px 0; }
+  .stok { color:var(--redup); margin:0 0 12px; }
+  .tombol { display:block; text-align:center; padding:12px; border-radius:10px; background:var(--utama); color:#fff; text-decoration:none; font-weight:700; }
+  .tombol.habis { background:#d9dbe8; color:var(--redup); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Reen Store</h1>
+  <p>Lisensi dan voucher aplikasi premium. Pesan lewat WhatsApp.</p>
+</header>
+<main id="daftar"></main>
+
+<section style="max-width:480px;margin:0 auto;padding:0 16px 40px;text-align:center">
+  <h2>Bayar dengan QRIS</h2>
+  <p>Pindai, masukkan nominal sesuai harga, lalu kirim bukti bayar ke WhatsApp kami. Pastikan nama penerima REENSTORE.ID GAMING.</p>
+  <img src="qris.jpg" alt="QRIS REENSTORE.ID GAMING" style="width:100%;border-radius:14px">
+</section>
+
+<script>
+// ===== UBAH BAGIAN INI SAJA =====
+const nomorWA = "628xxxxxxxxxx";   // diawali 62, tanpa + atau spasi
+const produk = [
+  { nama: "Produk A (1 bulan)", harga: 15000, stok: 5 },
+  { nama: "Produk B (1 bulan)", harga: 25000, stok: 2 },
+  { nama: "Produk C (1 tahun)", harga: 90000, stok: 0 },
+];
+// ================================
+
+document.getElementById("daftar").innerHTML = produk.map(p => {
+  const pesan = encodeURIComponent("Halo, saya mau pesan " + p.nama);
+  const tombol = p.stok > 0
+    ? `<a class="tombol" href="https://wa.me/${nomorWA}?text=${pesan}">Pesan via WhatsApp</a>`
+    : `<span class="tombol habis">Stok habis</span>`;
+  return `<article>
+    <h2>${p.nama}</h2>
+    <p class="harga">Rp${p.harga.toLocaleString("id-ID")}</p>
+    <p class="stok">Stok: ${p.stok}</p>
+    ${tombol}
+  </article>`;
+}).join("");
+</script>
+</body>
+</html>
